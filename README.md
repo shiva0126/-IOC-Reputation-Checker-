@@ -1,55 +1,106 @@
-🛡️ IOC Reputation Checker (Single-File React Demo)
+# IOC Reputation Checker
 
-This is a dynamic, single-page web application designed to simulate the batch processing and reputation checking of Indicators of Compromise (IOCs). It can parse lists of IOCs (MD5, SHA1, SHA256 hashes, IPv4 addresses, and domains) from a text file, query multiple simulated threat intelligence sources, calculate a composite risk score, and generate detailed reports.
+Single-file front-end demo for batch IOC parsing, classification, scoring, and simulated reputation lookup.
 
-The entire application—including React, component logic, and styling (via Tailwind CSS)—is contained within a single index.html file for easy deployment and portability.
+## Overview
 
-🌟 Features
+This repository contains a lightweight browser-based demo for working with indicators of compromise (IOCs). The current implementation is intentionally compact and portable: the app lives in a single HTML file and simulates the behavior of a reputation-checking workflow without requiring a backend.
 
-Batch Processing: Upload a text or CSV file containing multiple IOCs (one per line).
+## What the app does
 
-IOC Type Detection: Automatically detects file hashes (MD5, SHA1, SHA256), IPv4 addresses, and domains.
+- accepts uploaded IOC lists
+- parses common IOC formats
+- simulates lookups across multiple threat-intelligence sources
+- calculates a weighted risk score
+- exports results in report-friendly formats
 
-Multi-Source Simulation: Simulates lookups across four key threat intelligence platforms:
+## Current implementation
 
-VirusTotal (simulated threat score and detection counts)
+Repository contents:
 
-AbuseIPDB (simulated abuse confidence score for IPs)
+```text
+IOC-Reputation-Checker/
+├── README.md
+└── ioc2.html
+```
 
-AlienVault OTX (simulated pulse counts)
+The application is currently distributed as a single self-contained HTML file.
 
-ThreatFox (simulated threat type detection)
+## Supported IOC types
 
-Composite Risk Scoring: Calculates a weighted risk score and assigns a risk level (Low, Medium, High).
+The UI is designed to handle:
+- MD5 hashes
+- SHA1 hashes
+- SHA256 hashes
+- IPv4 addresses
+- domains
 
-Reporting: Export results to detailed text reports or CSV files.
+## Simulated data sources
 
-🚀 How to Use
+The current demo simulates reputation and enrichment behavior inspired by:
+- VirusTotal
+- AbuseIPDB
+- AlienVault OTX
+- ThreatFox
 
-Since this application is built into a single HTML file using CDN scripts, running it is extremely simple.
+These integrations are not live in the current HTML-only version.
 
-Download: Clone the repository or simply download the index.html file.
+## Key features
 
-Run: Double-click the index.html file in your file explorer. It will open directly in your web browser.
+- batch IOC upload from text or CSV-like inputs
+- basic IOC type detection
+- simulated multi-source enrichment
+- composite risk scoring
+- export-style reporting behavior
 
-Performing an Analysis
+## How to run
 
-API Keys: The API key fields are present for UI context but are non-functional in this demo. The application uses simulated data.
+No build step is required.
 
-Prepare File: Create a plain text file (.txt) where each line is a single IOC (e.g., a hash, an IP address, or a domain name).
+### Option 1
 
-8.8.8.8
-google.com
-1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d
-malware-c2.xyz
+Open `ioc2.html` directly in a browser.
 
+### Option 2
 
-Upload: Click the Choose File button and select your IOC list.
+Serve it with any static file server if you prefer a local HTTP workflow.
 
-Analyze: Click the Start Analysis button. The application will simulate the API calls, show a progress bar, and display the final summary and detailed results.
+Example:
 
-⚠️ Important Note: Demo Mode
+```bash
+python3 -m http.server 8080
+```
 
-This application is intended as a full-stack front-end demonstration of the user interface and threat intelligence processing logic.
+Then open:
 
-All API calls are simulated using JavaScript functions (mockAPICall). No actual network requests are made to VirusTotal, AbuseIPDB, or any other external service, and no real API keys are required or used. The results are randomly generated for demonstration purposes only
+```text
+http://localhost:8080/ioc2.html
+```
+
+## How to use
+
+1. Prepare a text file with one IOC per line.
+2. Open the app in the browser.
+3. Upload the IOC list.
+4. Start analysis.
+5. Review the simulated results and exported output.
+
+## What this repo is good for
+
+This repository is useful as:
+- a quick front-end demo
+- a UI prototype for IOC scoring workflows
+- a lightweight teaching or interview artifact
+- a starting point before wiring in real APIs
+
+## Limitations
+
+- no real external API calls in the current demo mode
+- no backend
+- no persistence
+- results are simulation-oriented, not production threat intelligence
+
+## Notes
+
+- This documentation pass does not change functionality.
+- The README intentionally describes the repo as the compact single-file demo it is today.
